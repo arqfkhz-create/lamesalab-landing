@@ -381,6 +381,15 @@
     if (d.medio === "Email" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contacto || "")) {
       payload.replyto = d.contacto;
     }
+    // Avisamos a Meta que se completó el diagnóstico
+    if (typeof fbq === "function") {
+    fbq("track", "Lead", { content_category: categoria });
+
+    // Lead que está listo para invertir: es el que más nos interesa
+    if (categoria === "escalar") {
+    fbq("trackCustom", "LeadCalificado", { puntaje: score });
+  }
+}
     enviar(payload);
   }
 
@@ -591,6 +600,11 @@
       Inversion: labelDe("inversion"),
       "Dolor principal": labelDe("dolor"),
     };
+
+    if (typeof fbq === "function") {
+       fbq("track", "Contact");
+    }
+    
     enviar(payload);
   }
 
